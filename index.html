@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mude de cor!</title>
+    <link rel="stylesheet" href="style.css">
+    
+     <style>
+        @import url('https://fonts.cdnfonts.com/css/neuropol-2');
+
+body {
+  font-family: "neuropol";
+  color: white;
+  background-color: #1c1c1c;
+  margin: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+h1 {
+  font-size: 70px;
+  margin-bottom: 30px;
+  color: inherit;
+  text-align: center;
+}
+
+p#hex {
+  font-size: 1.5rem;
+  margin-top: 200px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: inherit;
+}
+
+p#rgb {
+  font-size: 1.5rem;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: inherit;
+}
+
+#botaop {
+  margin-top: 50px;
+  font-family: inherit;
+  color: inherit;
+  background: #28282800;
+  font-size: 2rem;
+  padding: 15px 40px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 2px solid #ffffff30;
+}
+
+body.tema-claro #botaop:hover {
+  font-family: inherit;
+  background: #28282830;
+  color: #282828;
+  transform: scale(1.05);
+  border: 2px solid #28282830;
+}
+
+body.tema-claro #botaop {
+  border: 2px solid #28282830;
+}
+
+#botaop:hover {
+  font-family: inherit;
+  background: #ffffff30;
+  color: white;
+  transform: scale(1.05);
+}
+
+</style>
+
+</head>
+<body>
+        
+    <h1>Clique para mudar cor</h1>
+    <button id="botaop">Pinte</button>
+  <div>
+    <p id="hex">Hex:</p>
+    <p id="rgb">RGB:</p>
+  </div>
+    <script>
+
+const botaop = document.getElementById("botaop");
+const codigoHex = document.getElementById("hex");
+const codigoRgb = document.getElementById("rgb");
+
+const lindascores = [
+  { hex: "#F0E68C", rgb: "rgb(240, 230, 140)", }, 
+  { hex: "#40E0D0", rgb: "rgb(64, 224, 208)", },
+  { hex: "#556B2F", rgb: "rgb(85, 107, 47)", }, 
+  { hex: "#FF69B4", rgb: "rgb(255, 105, 180)", }, 
+  { hex: "#A0522D", rgb: "rgb(160, 82, 45)", }, 
+  { hex: "#B1DEF2", rgb: "rgb(177, 222, 242)", }, 
+  { hex: "#C74E51", rgb: "rgb(199, 78, 81)", }, 
+  { hex: "#45151B", rgb: "rgb(69, 21, 27)", }, 
+  { hex: "#EA9DAE", rgb: "rgb(234, 157, 174)", }, 
+  { hex: "#223C63", rgb: "rgb(34, 60, 99)", }, 
+  { hex: "#7F49B4", rgb: "rgb(127, 73, 180)", }, 
+  { hex: "#E0FFC2", rgb: "rgb(224, 255, 194)", }, 
+  { hex: "#FAFAFA", rgb: "rgb(250, 250, 250)", }
+];
+
+botaop.onclick = () => {
+  const sorteio = Math.floor(Math.random() * lindascores.length);
+  const cor = lindascores[sorteio];
+
+  codigoHex.innerText = `Hex: ${cor.hex}`;
+  codigoRgb.innerText = `RGB: ${cor.rgb}`;
+
+  document.body.style.backgroundColor = cor.hex;
+
+  if (cor.hex === "#FAFAFA" || cor.hex === "#E0FFC2" || cor.hex === "#B1DEF2" || cor.hex === "#F0E68C" || cor.hex === "#40E0D0") {
+    document.body.style.color = "#282828";
+    document.body.classList.add("tema-claro");
+  } else {
+    document.body.style.color = "#FAFAFA";
+    document.body.classList.remove("tema-claro");
+  }
+}
+    </script>
+
+</body>
+</html>
